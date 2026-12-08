@@ -1,4 +1,4 @@
-# EWU Student Advising Management System
+# Student Advising & Academic Support Management System
 
 A PHP + MySQL/MariaDB academic advising application prototype for the CSE302 Database Systems project at East West University. It provides separate Admin, Advisor, and Student workspaces and demonstrates relational design, normalization, SQL constraints, CRUD, a trigger, a stored procedure, validation queries, and role-based GUI workflows.
 
@@ -145,3 +145,58 @@ The latest final report is included in both formats:
 The project presentation is `docs/CSE302_Student_Advising_Project_Presentation.pptx`.
 See `START_HERE.txt` for the concise setup instructions and `docs/FINAL_SUBMISSION_CONTENTS.txt`
 for the package inventory and evidence notes.
+
+
+## Team Members & Contributions
+
+This project was developed collaboratively by a team of three members as part of the CSE302 Database Systems course at East West University. The project responsibilities were divided into three major areas to ensure systematic database design, implementation, application development, and testing.
+
+### 1. Sneha Rahman — Database Implementation (34%)
+
+Responsible for implementing the database structure and core database functionalities.
+
+- MySQL Database Implementation
+- Creation and implementation of 15 database tables
+- SQL Queries using JOIN, GROUP BY, and Aggregate Functions
+- Implementation of Database Constraints
+- Development of Appointment Overlap Triggers
+- Implementation of Stored Procedures
+- CGPA and Grade Calculation
+
+### 2. Sadia Akther — Application Development & Testing (33%)
+
+Responsible for developing the web-based application, integrating its functionalities, and conducting system testing.
+
+- HTML, CSS, and PHP Implementation
+- Development of Admin, Faculty, and Student Dashboards
+- Implementation of Role-Based Login System
+- CRUD (Create, Read, Update, Delete) Operations
+- Security and Access Control
+- XAMPP Configuration and Environment Setup
+- System Testing and Live Demonstration
+
+### 3. Dipty Islam Dola — Database Design (33%)
+
+Responsible for analyzing system requirements and designing the database structure and relationships.
+
+- Requirement Analysis
+- Entity Relationship Diagram (ERD) Development
+- Relational Schema Design
+- Database Normalization (1NF, 2NF, and 3NF)
+- Identification of Primary Keys, Foreign Keys, and Relationships
+- ERD Design using Draw.io
+- Relational Data Modeling using Oracle SQL Developer Data Modeler
+
+### GitHub Collaboration and Code Organization
+
+GitHub serves as the centralized platform for hosting and organizing the project's source code, SQL scripts, and documentation.
+
+The repository supports project organization and collaboration through:
+
+- Centralized storage and accessibility of project resources.
+- Organized directory structures for database scripts, application source code, documentation, and testing files.
+- Version control through Git commits to maintain a history of project updates.
+- Easier code review, maintenance, and sharing of project resources.
+- Improved coordination and transparency throughout the development process.
+
+The division of responsibilities helped the team maintain a structured workflow and integrate database design, implementation, and application development into a unified academic project.

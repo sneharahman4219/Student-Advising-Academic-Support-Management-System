@@ -1,0 +1,2 @@
+# Student-Advising-Academic-Support-Management-System
+A comprehensive web-based Student Advising &amp; Academic Support Management System designed to streamline university academic operations. The system integrates student information management, faculty and administrative services, appointment scheduling, course management, and academic performance tracking through a centralized database-driven platform.

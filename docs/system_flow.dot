@@ -1,0 +1,17 @@
+digraph Flow {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.65", fontname="Arial", label="EWU Student Advising Management System — Role-based Workflow", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, margin="0.18,0.12", color="#718078", fillcolor="#f3f5f4", fontcolor="#20352d"];
+  edge [color="#83978d", penwidth=1.4, arrowsize=0.75];
+  login [label="Login / Authentication", fillcolor="#eaf3ef", color="#31735c"];
+  auth [label="Role-based authorization"];
+  admin [label="ADMIN WORKSPACE\nUsers • Departments • Courses • Semesters\nAdvisor Assignments • Grading Scale\nAcademic Records • Prerequisites • Audit Log", fillcolor="#fff4df", color="#c08b2d"];
+  advisor [label="ADVISOR WORKSPACE\nAppointment Review & Notes\nAssigned Student Progress\nCourse Recommendations\nSemester Study Plans", fillcolor="#eaf3ef", color="#31735c"];
+  student [label="STUDENT WORKSPACE\nAcademic Transcript & Progress\nAppointment Requests\nCourse Recommendation Response\nSemester Plan Response", fillcolor="#e8f1fb", color="#4775a8"];
+  db [label="MySQL / MariaDB — InnoDB\n15 normalized relations • PK/FK • UNIQUE • CHECK\nPrepared statements • Transactional writes • Audit history"];
+  note [label="Semester plans are advising guidance only; accepting a plan does not register a student in courses.", fillcolor="#fff8e8", color="#c5a65f"];
+  login -> auth;
+  auth -> admin; auth -> advisor; auth -> student;
+  {rank=same; admin; advisor; student;}
+  admin -> db; advisor -> db; student -> db;
+  db -> note;
+}

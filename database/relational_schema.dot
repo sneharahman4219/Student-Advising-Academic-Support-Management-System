@@ -1,0 +1,32 @@
+digraph RelationalSchema {
+  graph [rankdir=LR, splines=ortho, nodesep=0.35, ranksep=0.85, pad=0.25, bgcolor="white", label="EWU Student Advising Management System — Relational Schema (15 relations)", labelloc=t, fontsize=22, fontname="Arial"];
+  node [shape=plain, fontname="Arial", fontsize=9];
+  edge [color="#536777", arrowsize=0.65, fontname="Arial", fontsize=8];
+
+  departments [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>DEPARTMENTS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">department_code UQ</TD></TR><TR><TD ALIGN="LEFT">department_name</TD></TR></TABLE> >];
+  users [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>USERS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">email UQ</TD></TR><TR><TD ALIGN="LEFT">role, status</TD></TR></TABLE> >];
+  students [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>STUDENTS</B></TD></TR><TR><TD ALIGN="LEFT"><U>user_id</U> PK/FK</TD></TR><TR><TD ALIGN="LEFT">student_id UQ</TD></TR><TR><TD ALIGN="LEFT">department_id FK</TD></TR><TR><TD ALIGN="LEFT">cgpa, credits_completed</TD></TR></TABLE> >];
+  advisors [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>ADVISORS</B></TD></TR><TR><TD ALIGN="LEFT"><U>user_id</U> PK/FK</TD></TR><TR><TD ALIGN="LEFT">department_id FK</TD></TR><TR><TD ALIGN="LEFT">designation</TD></TR></TABLE> >];
+  courses [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>COURSES</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">course_code UQ</TD></TR><TR><TD ALIGN="LEFT">department_id FK</TD></TR><TR><TD ALIGN="LEFT">credit_hours</TD></TR></TABLE> >];
+  semesters [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>SEMESTERS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">(semester_name, academic_year) UQ</TD></TR><TR><TD ALIGN="LEFT">start_date, end_date</TD></TR></TABLE> >];
+  advisor_assignments [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>ADVISOR_ASSIGNMENTS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">student_user_id FK/UQ</TD></TR><TR><TD ALIGN="LEFT">advisor_user_id FK</TD></TR><TR><TD ALIGN="LEFT">assigned_at</TD></TR></TABLE> >];
+  appointments [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>APPOINTMENTS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">student_user_id FK</TD></TR><TR><TD ALIGN="LEFT">advisor_user_id FK</TD></TR><TR><TD ALIGN="LEFT">date, start_time, end_time</TD></TR><TR><TD ALIGN="LEFT">status, advisor_notes</TD></TR></TABLE> >];
+  recommendations [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>COURSE_RECOMMENDATIONS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">student_user_id FK</TD></TR><TR><TD ALIGN="LEFT">advisor_user_id FK</TD></TR><TR><TD ALIGN="LEFT">course_id FK, semester_id FK</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR></TABLE> >];
+  grade_scales [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>GRADE_SCALES</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">grade_letter UQ</TD></TR><TR><TD ALIGN="LEFT">min_marks, max_marks</TD></TR><TR><TD ALIGN="LEFT">grade_point, is_passing</TD></TR></TABLE> >];
+  records [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>STUDENT_COURSE_RECORDS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">student_user_id FK</TD></TR><TR><TD ALIGN="LEFT">course_id FK, semester_id FK</TD></TR><TR><TD ALIGN="LEFT">grade_scale_id FK</TD></TR><TR><TD ALIGN="LEFT">marks, grade snapshot, result_status</TD></TR></TABLE> >];
+  prerequisites [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>COURSE_PREREQUISITES</B></TD></TR><TR><TD ALIGN="LEFT"><U>course_id</U> PK/FK</TD></TR><TR><TD ALIGN="LEFT"><U>prerequisite_course_id</U> PK/FK</TD></TR></TABLE> >];
+  plans [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>COURSE_PLANS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">student_user_id FK</TD></TR><TR><TD ALIGN="LEFT">advisor_user_id FK</TD></TR><TR><TD ALIGN="LEFT">semester_id FK</TD></TR><TR><TD ALIGN="LEFT">status</TD></TR></TABLE> >];
+  plan_items [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>COURSE_PLAN_ITEMS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">plan_id FK</TD></TR><TR><TD ALIGN="LEFT">course_id FK</TD></TR><TR><TD ALIGN="LEFT">sequence_no, item_note</TD></TR></TABLE> >];
+  audit [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#e8eef2"><B>AUDIT_LOGS</B></TD></TR><TR><TD ALIGN="LEFT"><U>id</U> PK</TD></TR><TR><TD ALIGN="LEFT">actor_user_id FK</TD></TR><TR><TD ALIGN="LEFT">action_type, entity_type</TD></TR><TR><TD ALIGN="LEFT">description, created_at</TD></TR></TABLE> >];
+
+  departments -> students; departments -> advisors; departments -> courses;
+  users -> students; users -> advisors;
+  students -> advisor_assignments; advisors -> advisor_assignments;
+  students -> appointments; advisors -> appointments;
+  students -> recommendations; advisors -> recommendations; courses -> recommendations; semesters -> recommendations;
+  students -> records; courses -> records; semesters -> records; grade_scales -> records; users -> records;
+  courses -> prerequisites [label="recursive FK"];
+  students -> plans; advisors -> plans; semesters -> plans;
+  plans -> plan_items; courses -> plan_items;
+  users -> audit;
+}

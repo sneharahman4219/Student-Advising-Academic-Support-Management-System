@@ -1,0 +1,17 @@
+# Local credentials and environment settings
+/config/local.php
+/config/database.local.php
+.env
+.env.*
+!.env.example
+
+# Runtime / editor files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies (none required for the current project)
+/vendor/

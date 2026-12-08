@@ -1,0 +1,63 @@
+graph AcademicPlanningERD {
+  graph [rankdir=LR, splines=polyline, overlap=false, nodesep=0.45, ranksep=0.85, pad=0.25, bgcolor="white", label="EWU Student Advising Management System — Academic Progress & Planning ERD (Chen notation)", labelloc=t, fontsize=22, fontname="Arial"];
+  node [fontname="Arial", fontsize=10, color="#243746", fontcolor="#172b3a"];
+  edge [fontname="Arial", fontsize=9, color="#526574", fontcolor="#263746"];
+
+  STUDENT [shape=box, style="rounded", penwidth=1.5, label="STUDENT"];
+  ADVISOR [shape=box, style="rounded", penwidth=1.5, label="ADVISOR"];
+  USER [shape=box, style="rounded", penwidth=1.5, label="USER"];
+  COURSE [shape=box, style="rounded", penwidth=1.5, label="COURSE"];
+  SEMESTER [shape=box, style="rounded", penwidth=1.5, label="SEMESTER"];
+  COURSE_PLAN [shape=box, style="rounded", penwidth=1.5, label="COURSE_PLAN"];
+  STUDENT_COURSE_RECORD [shape=box, style="rounded", penwidth=1.5, label="STUDENT_COURSE_RECORD"];
+  GRADE_SCALE [shape=box, style="rounded", penwidth=1.5, label="GRADE_SCALE"];
+  AUDIT_LOG [shape=box, style="rounded", penwidth=1.5, label="AUDIT_LOG"];
+
+  R_PLAN_STUDENT [shape=diamond, label="has_plan"];
+  R_PLAN_ADVISOR [shape=diamond, label="prepared_by"];
+  R_PLAN_SEMESTER [shape=diamond, label="for_term"];
+  R_INCLUDES [shape=diamond, label="includes\n(M:N)", penwidth=1.5];
+  R_RESULT_STUDENT [shape=diamond, label="has_result"];
+  R_RESULT_COURSE [shape=diamond, label="for_course"];
+  R_RESULT_SEM [shape=diamond, label="in_term"];
+  R_RESULT_GRADE [shape=diamond, label="uses_scale"];
+  R_AUDIT_USER [shape=diamond, label="performed_by"];
+  R_PREREQ [shape=diamond, label="requires\n(recursive M:N)"];
+
+  STUDENT -- R_PLAN_STUDENT [label="1"]; R_PLAN_STUDENT -- COURSE_PLAN [label="N"];
+  ADVISOR -- R_PLAN_ADVISOR [label="1"]; R_PLAN_ADVISOR -- COURSE_PLAN [label="N"];
+  SEMESTER -- R_PLAN_SEMESTER [label="1"]; R_PLAN_SEMESTER -- COURSE_PLAN [label="N"];
+  COURSE_PLAN -- R_INCLUDES [label="M"]; R_INCLUDES -- COURSE [label="N"];
+  STUDENT -- R_RESULT_STUDENT [label="1"]; R_RESULT_STUDENT -- STUDENT_COURSE_RECORD [label="N"];
+  COURSE -- R_RESULT_COURSE [label="1"]; R_RESULT_COURSE -- STUDENT_COURSE_RECORD [label="N"];
+  SEMESTER -- R_RESULT_SEM [label="1"]; R_RESULT_SEM -- STUDENT_COURSE_RECORD [label="N"];
+  GRADE_SCALE -- R_RESULT_GRADE [label="1"]; R_RESULT_GRADE -- STUDENT_COURSE_RECORD [label="N"];
+  USER -- R_AUDIT_USER [label="1"]; R_AUDIT_USER -- AUDIT_LOG [label="N"];
+  COURSE -- R_PREREQ [label="M"]; R_PREREQ -- COURSE [label="N"];
+
+  a_seq [shape=ellipse, label="sequence_no"];
+  a_itemnote [shape=ellipse, label="item_note"];
+  R_INCLUDES -- a_seq; R_INCLUDES -- a_itemnote;
+
+  a_planid [shape=ellipse, label=<<U>plan_id</U>>];
+  a_title [shape=ellipse, label="plan_title"];
+  a_note [shape=ellipse, label="advisor_note"];
+  a_status [shape=ellipse, label="status"];
+  COURSE_PLAN -- a_planid; COURSE_PLAN -- a_title; COURSE_PLAN -- a_note; COURSE_PLAN -- a_status;
+  a_recordid [shape=ellipse, label=<<U>record_id</U>>];
+  a_marks [shape=ellipse, label="marks"];
+  a_grade [shape=ellipse, label="grade_letter / grade_point"];
+  a_resultstatus [shape=ellipse, label="result_status"];
+  STUDENT_COURSE_RECORD -- a_recordid; STUDENT_COURSE_RECORD -- a_marks; STUDENT_COURSE_RECORD -- a_grade; STUDENT_COURSE_RECORD -- a_resultstatus;
+  a_scaleid [shape=ellipse, label=<<U>grade_scale_id</U>>];
+  a_range [shape=ellipse, label="min_marks / max_marks"];
+  a_gp [shape=ellipse, label="grade_point"];
+  GRADE_SCALE -- a_scaleid; GRADE_SCALE -- a_range; GRADE_SCALE -- a_gp;
+  a_auditid [shape=ellipse, label=<<U>audit_id</U>>];
+  a_action [shape=ellipse, label="action_type"];
+  a_created [shape=ellipse, label="created_at"];
+  AUDIT_LOG -- a_auditid; AUDIT_LOG -- a_action; AUDIT_LOG -- a_created;
+
+  note [shape=note, fontsize=9, label="Relational mapping: COURSE_PLAN_ITEM(plan_id, course_id, sequence_no, item_note).\nThe M:N relationship is resolved by this associative relation.\nThe Course prerequisite is a recursive relationship on COURSE."];
+  note -- R_INCLUDES [style=dashed, arrowhead=none];
+}

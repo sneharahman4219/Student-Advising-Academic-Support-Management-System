@@ -1,0 +1,77 @@
+graph CoreAdvisingERD {
+  graph [rankdir=LR, splines=polyline, overlap=false, nodesep=0.42, ranksep=0.8, pad=0.25, bgcolor="white", label="EWU Student Advising Management System — Core Advising ERD (Chen notation)", labelloc=t, fontsize=22, fontname="Arial"];
+  node [fontname="Arial", fontsize=10, color="#243746", fontcolor="#172b3a"];
+  edge [fontname="Arial", fontsize=9, color="#526574", fontcolor="#263746"];
+
+  DEPARTMENT [shape=box, style="rounded", penwidth=1.5, label="DEPARTMENT"];
+  USER [shape=box, style="rounded", penwidth=1.5, label="USER"];
+  STUDENT [shape=box, style="rounded", penwidth=1.5, label="STUDENT"];
+  ADVISOR [shape=box, style="rounded", penwidth=1.5, label="ADVISOR"];
+  COURSE [shape=box, style="rounded", penwidth=1.5, label="COURSE"];
+  SEMESTER [shape=box, style="rounded", penwidth=1.5, label="SEMESTER"];
+  APPOINTMENT [shape=box, style="rounded", penwidth=1.5, label="APPOINTMENT"];
+  COURSE_RECOMMENDATION [shape=box, style="rounded", penwidth=1.5, label="COURSE_RECOMMENDATION"];
+
+  R_DEPT_STUDENT [shape=diamond, label="has"];
+  R_DEPT_ADVISOR [shape=diamond, label="has"];
+  R_DEPT_COURSE [shape=diamond, label="offers"];
+  R_USER_STUDENT [shape=diamond, label="student_profile"];
+  R_USER_ADVISOR [shape=diamond, label="advisor_profile"];
+  R_ASSIGN [shape=diamond, label="assigned_to"];
+  R_REQUEST [shape=diamond, label="requests"];
+  R_HANDLES [shape=diamond, label="handles"];
+  R_REC_STUDENT [shape=diamond, label="receives"];
+  R_REC_ADVISOR [shape=diamond, label="creates"];
+  R_REC_COURSE [shape=diamond, label="for_course"];
+  R_REC_SEM [shape=diamond, label="for_term"];
+
+  DEPARTMENT -- R_DEPT_STUDENT [label="1"]; R_DEPT_STUDENT -- STUDENT [label="N"];
+  DEPARTMENT -- R_DEPT_ADVISOR [label="1"]; R_DEPT_ADVISOR -- ADVISOR [label="N"];
+  DEPARTMENT -- R_DEPT_COURSE [label="1"]; R_DEPT_COURSE -- COURSE [label="N"];
+  USER -- R_USER_STUDENT [label="1"]; R_USER_STUDENT -- STUDENT [label="1"];
+  USER -- R_USER_ADVISOR [label="1"]; R_USER_ADVISOR -- ADVISOR [label="1"];
+  STUDENT -- R_ASSIGN [label="1"]; R_ASSIGN -- ADVISOR [label="N"];
+  STUDENT -- R_REQUEST [label="1"]; R_REQUEST -- APPOINTMENT [label="N"];
+  ADVISOR -- R_HANDLES [label="1"]; R_HANDLES -- APPOINTMENT [label="N"];
+  STUDENT -- R_REC_STUDENT [label="1"]; R_REC_STUDENT -- COURSE_RECOMMENDATION [label="N"];
+  ADVISOR -- R_REC_ADVISOR [label="1"]; R_REC_ADVISOR -- COURSE_RECOMMENDATION [label="N"];
+  COURSE -- R_REC_COURSE [label="1"]; R_REC_COURSE -- COURSE_RECOMMENDATION [label="N"];
+  SEMESTER -- R_REC_SEM [label="1"]; R_REC_SEM -- COURSE_RECOMMENDATION [label="N"];
+
+  a_assigned [shape=ellipse, label="assigned_at"];
+  R_ASSIGN -- a_assigned;
+
+  a_did [shape=ellipse, label=<<U>department_id</U>>];
+  a_dname [shape=ellipse, label="department_name"];
+  a_dcode [shape=ellipse, label="department_code"];
+  DEPARTMENT -- a_did; DEPARTMENT -- a_dname; DEPARTMENT -- a_dcode;
+  a_uid [shape=ellipse, label=<<U>user_id</U>>];
+  a_name [shape=ellipse, label="full_name"];
+  a_email [shape=ellipse, label="email"];
+  a_role [shape=ellipse, label="role"];
+  USER -- a_uid; USER -- a_name; USER -- a_email; USER -- a_role;
+  a_sid [shape=ellipse, label="student_id"];
+  a_batch [shape=ellipse, label="batch"];
+  a_cgpa [shape=ellipse, label="cgpa"];
+  STUDENT -- a_sid; STUDENT -- a_batch; STUDENT -- a_cgpa;
+  a_desig [shape=ellipse, label="designation"];
+  ADVISOR -- a_desig;
+  a_cid [shape=ellipse, label=<<U>course_id</U>>];
+  a_code [shape=ellipse, label="course_code"];
+  a_title [shape=ellipse, label="course_title"];
+  a_credit [shape=ellipse, label="credit_hours"];
+  COURSE -- a_cid; COURSE -- a_code; COURSE -- a_title; COURSE -- a_credit;
+  a_semid [shape=ellipse, label=<<U>semester_id</U>>];
+  a_semname [shape=ellipse, label="semester_name"];
+  a_year [shape=ellipse, label="academic_year"];
+  SEMESTER -- a_semid; SEMESTER -- a_semname; SEMESTER -- a_year;
+  a_apid [shape=ellipse, label=<<U>appointment_id</U>>];
+  a_date [shape=ellipse, label="appointment_date"];
+  a_time [shape=ellipse, label="start_time / end_time"];
+  a_status [shape=ellipse, label="status"];
+  APPOINTMENT -- a_apid; APPOINTMENT -- a_date; APPOINTMENT -- a_time; APPOINTMENT -- a_status;
+  a_rid [shape=ellipse, label=<<U>recommendation_id</U>>];
+  a_note [shape=ellipse, label="recommendation_note"];
+  a_rstatus [shape=ellipse, label="status"];
+  COURSE_RECOMMENDATION -- a_rid; COURSE_RECOMMENDATION -- a_note; COURSE_RECOMMENDATION -- a_rstatus;
+}

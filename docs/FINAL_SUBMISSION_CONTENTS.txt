@@ -1,0 +1,16 @@
+FINAL SUBMISSION CONTENTS
+
+1. Complete PHP application source (Admin, Advisor, Student modules)
+2. MySQL/MariaDB schema, sample data, triggers, and validation SQL
+3. Database diagrams and relational schema documentation
+4. Oracle SQL Developer Data Modeler guidance
+5. Automated database smoke-test script and test plan
+6. Final CSE302 report (PDF and editable DOCX)
+7. Project presentation (PPTX)
+8. Additional Update and CSRF evidence screenshots
+
+Evidence status notes:
+- Academic-record Update: Edit form, save confirmation, and Student transcript are included.
+- Delete: Delete controls are shown; successful post-delete confirmation was not supplied.
+- CSRF: invalid/expired token rejection screenshot is included; HTTP 500 versus intended 419
+  status mismatch is disclosed in the report.

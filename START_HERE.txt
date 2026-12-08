@@ -1,0 +1,50 @@
+EWU STUDENT ADVISING MANAGEMENT SYSTEM — FINAL SUBMISSION
+
+This package contains the complete CSE302 project source, database files, diagrams,
+project presentation, and the latest final report in both PDF and editable Word formats.
+
+QUICK SETUP (Windows + XAMPP)
+1. Extract this ZIP.
+2. Back up any existing student_advising_db in phpMyAdmin (Export > Quick > SQL).
+3. Start Apache and MySQL in XAMPP.
+4. Copy the student_advising_system folder to:
+   C:\xampp\htdocs\student_advising_system\
+5. In phpMyAdmin, create/select student_advising_db and import:
+   student_advising_system\database\schema.sql
+   WARNING: this fresh-install script drops/recreates this project's tables and demo data.
+6. Open:
+   http://localhost/student_advising_system/login.php
+
+DEMO ACCOUNTS (fictional test accounts)
+Admin:   admin@example.test
+Advisor: advisor01@example.test
+Student: student01@example.test
+Password for all three: DemoPass@123
+
+FINAL REPORT
+Open docs\CSE302_Student_Advising_Final_Report_Final.pdf.
+The editable source is docs\CSE302_Student_Advising_Final_Report_Final.docx.
+
+PRESENTATION
+The project presentation is included in docs\CSE302_Student_Advising_Project_Presentation.pptx.
+
+DATABASE AND TESTING
+- database\schema.sql: fresh-install database schema and demo data.
+- database\validation_queries.sql: domain validation queries.
+- tests\run_database_tests.php: database smoke-test script.
+- docs\test_plan.md: manual and automated test plan.
+- docs\data_modeler_steps.md: Oracle SQL Developer Data Modeler guidance.
+
+EVIDENCE
+The docs\evidence folder contains the additional academic-record Update sequence and
+invalid/expired CSRF-token rejection screenshot used in the final report.
+Delete controls are visible in the supplied Admin screens; the report transparently notes
+that a successful post-delete confirmation screenshot was not supplied.
+The CSRF evidence shows a rejected request, but the browser status (HTTP 500) differs
+from the helper's intended status (HTTP 419); this is documented in the report.
+
+IMPORTANT
+- All included demo users and academic records are fictional.
+- The grade scale, department credit targets, and prerequisite values are illustrative.
+- The semester plan is advising guidance and does not register students in official courses.
+- Change demo passwords and review configuration before any public deployment.
